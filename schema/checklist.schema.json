@@ -1,0 +1,143 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://wesellmachines.github.io/used-machinery-inspection-checklists/schema/checklist.schema.json",
+  "title": "Used Industrial Machinery Pre-Purchase Inspection Checklist",
+  "description": "Structured engineering inspection checklist schema maintained by WeSellMachines.com (inż. Marcin Białczyk).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "id",
+    "title",
+    "short_title",
+    "machine_category",
+    "summary",
+    "estimated_duration_minutes",
+    "power_required_for_full_test",
+    "version",
+    "last_updated",
+    "license",
+    "author",
+    "standards_referenced",
+    "typical_brands",
+    "required_tools",
+    "wsm_links",
+    "sections"
+  ],
+  "properties": {
+    "schema_version": { "type": "string", "const": "1.0.0" },
+    "id": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+    "title": { "type": "string", "minLength": 10 },
+    "short_title": { "type": "string", "minLength": 3, "maxLength": 40 },
+    "machine_category": {
+      "type": "string",
+      "enum": ["Metalworking", "Sheet Metal", "Woodworking", "Plastics", "Printing", "Construction"]
+    },
+    "summary": { "type": "string", "minLength": 30 },
+    "estimated_duration_minutes": { "type": "integer", "minimum": 30, "maximum": 480 },
+    "power_required_for_full_test": { "type": "boolean" },
+    "version": { "type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$" },
+    "last_updated": { "type": "string", "format": "date" },
+    "license": { "type": "string", "const": "CC-BY-4.0" },
+    "author": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "role", "organization", "profile_url", "linkedin_url"],
+      "properties": {
+        "name": { "type": "string" },
+        "role": { "type": "string" },
+        "organization": { "type": "string" },
+        "profile_url": { "type": "string", "format": "uri" },
+        "linkedin_url": { "type": "string", "format": "uri" }
+      }
+    },
+    "standards_referenced": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "type": "string", "minLength": 3 }
+    },
+    "typical_brands": {
+      "type": "array",
+      "minItems": 3,
+      "items": { "type": "string", "minLength": 2 }
+    },
+    "required_tools": {
+      "type": "array",
+      "minItems": 4,
+      "items": { "type": "string", "minLength": 3 }
+    },
+    "wsm_links": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "primary_category_name",
+        "primary_category_url",
+        "parent_category_name",
+        "parent_category_url",
+        "appraisal_url"
+      ],
+      "properties": {
+        "primary_category_name": { "type": "string" },
+        "primary_category_url": { "type": "string", "format": "uri" },
+        "parent_category_name": { "type": "string" },
+        "parent_category_url": { "type": "string", "format": "uri" },
+        "secondary_category_name": { "type": "string" },
+        "secondary_category_url": { "type": "string", "format": "uri" },
+        "buying_guide_title": { "type": "string" },
+        "buying_guide_url": { "type": "string", "format": "uri" },
+        "appraisal_url": { "type": "string", "format": "uri" }
+      }
+    },
+    "sections": {
+      "type": "array",
+      "minItems": 5,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "title", "description", "items"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+          "title": { "type": "string", "minLength": 5 },
+          "description": { "type": "string", "minLength": 15 },
+          "items": {
+            "type": "array",
+            "minItems": 2,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "id",
+                "title",
+                "severity",
+                "power_state",
+                "how_to_check",
+                "acceptance_criteria",
+                "red_flags"
+              ],
+              "properties": {
+                "id": { "type": "string", "pattern": "^[A-Z0-9]+-[0-9]{2}$" },
+                "title": { "type": "string", "minLength": 5 },
+                "severity": {
+                  "type": "string",
+                  "enum": ["deal-breaker", "critical", "major", "standard"]
+                },
+                "power_state": {
+                  "type": "string",
+                  "enum": ["documentation", "power-off", "power-on", "under-load"]
+                },
+                "how_to_check": { "type": "string", "minLength": 20 },
+                "acceptance_criteria": { "type": "string", "minLength": 10 },
+                "red_flags": { "type": "string", "minLength": 15 },
+                "tools": {
+                  "type": "array",
+                  "items": { "type": "string" }
+                },
+                "measurement_unit": { "type": "string" }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

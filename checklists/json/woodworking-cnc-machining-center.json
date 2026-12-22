@@ -1,0 +1,243 @@
+{
+  "schema_version": "1.0.0",
+  "id": "woodworking-cnc-machining-center",
+  "title": "Used Woodworking CNC Machining Center (3/4/5-Axis & Nesting) Pre-Purchase Inspection Checklist",
+  "short_title": "Woodworking CNC Center",
+  "machine_category": "Woodworking",
+  "summary": "Field engineering inspection protocol for used woodworking CNC routers and pod-and-rail / nesting machining centers (Homag, Weeke, Biesse, SCM, Morbidelli, Holz-Her). Covers HSK-F63 electrospindle, multi-spindle boring head, vacuum table/Becker pumps, software dongles, and safety bumpers/mats.",
+  "estimated_duration_minutes": 120,
+  "power_required_for_full_test": true,
+  "version": "1.0.0",
+  "last_updated": "2026-12-23",
+  "license": "CC-BY-4.0",
+  "author": {
+    "name": "inż. Marcin Białczyk",
+    "role": "Lead Industrial Machinery Engineer & Founder",
+    "organization": "WeSellMachines.com (Spartacus Machinery Sp. z o.o.)",
+    "profile_url": "https://www.wesellmachines.com/marcin-bialczyk/",
+    "linkedin_url": "https://www.linkedin.com/in/marcinbialczyk"
+  },
+  "standards_referenced": [
+    "EN ISO 19085-1 / EN ISO 19085-11 (Woodworking machines — Safety — CNC machining centres)",
+    "EN 848-3 (Safety of woodworking machines — NC boring and routing machines)",
+    "EN 60204-1 (Electrical equipment of industrial machines)",
+    "EU Machinery Directive 2006/42/EC (CE compliance & dust extraction ATEX/fire safety)"
+  ],
+  "typical_brands": [
+    "Homag",
+    "Weeke",
+    "Biesse",
+    "SCM",
+    "Morbidelli",
+    "Holz-Her",
+    "Felder / Format-4",
+    "IMA",
+    "Masterwood",
+    "Reichenbacher"
+  ],
+  "required_tools": [
+    "0.01 mm dial indicator with magnetic base",
+    "Vacuum gauge (if not fitted on manifold)",
+    "IR thermometer / thermal camera",
+    "Machinist stethoscope or vibration pen",
+    "Digital caliper & 1000 mm straightedge / framing square",
+    "Inspection flashlight & telescoping mirror",
+    "Test MDF/melamine panel (min. 600 × 600 × 18 mm)"
+  ],
+  "wsm_links": {
+    "primary_category_name": "Used Woodworking CNC Processing Machines on WeSellMachines.com",
+    "primary_category_url": "https://www.wesellmachines.com/woodworking-machinery/cnc-processing-machines/",
+    "parent_category_name": "All Woodworking Machinery",
+    "parent_category_url": "https://www.wesellmachines.com/woodworking-machinery/",
+    "buying_guide_title": "How to Choose a Used Wood CNC Machining Center: Complete Machine Audit Step by Step",
+    "buying_guide_url": "https://www.wesellmachines.com/news/how-to-choose-a-used-wood-cnc-machining-center-a-complete-machine-audit-step-by-step/",
+    "appraisal_url": "https://www.wesellmachines.com/machine-appraisal/"
+  },
+  "sections": [
+    {
+      "id": "documentation-software-licenses",
+      "title": "1. Identity, Operating Hours & CAD/CAM Software Licenses",
+      "description": "On woodworking CNCs, missing CAD/CAM dongles (woodWOP, bSolid, Maestro, Campus) or expired OEM licenses can cost EUR 3,000–10,000 to replace.",
+      "items": [
+        {
+          "id": "WCN-01",
+          "title": "Nameplate, CE compliance & machine configuration verification",
+          "severity": "deal-breaker",
+          "power_state": "documentation",
+          "how_to_check": "Verify OEM nameplate (serial number, year, kW, air & dust extraction m³/h requirements), CE Declaration of Conformity, and installed options (C-axis, 5-axis head, aggregate interface, edgebanding unit).",
+          "acceptance_criteria": "Serial number matches documentation and controller; valid CE paperwork; working field X/Y/Z dimensions confirmed.",
+          "red_flags": "Missing CE declaration, stripped aggregate options, or mismatched controller software vs. nameplate year.",
+          "tools": ["Inspection flashlight"]
+        },
+        {
+          "id": "WCN-02",
+          "title": "CAD/CAM software dongles, PC image & OEM license transfer",
+          "severity": "deal-breaker",
+          "power_state": "power-on",
+          "how_to_check": "Verify physical USB/parallel license dongles (woodWOP, bSolid/BiesseWorks, Xilog/Maestro, Campus), Windows/OS boot health, hard-drive backup image, and post-processor/macro library availability.",
+          "acceptance_criteria": "All hardware dongles present and recognized; machine PC boots cleanly with verified backup disk/image; OEM license transfer status clarified.",
+          "red_flags": "Missing USB dongle, cracked/unlicensed software, dying legacy Windows XP/7 IPC with no disk clone, or missing machine-specific PLC/macro files.",
+          "tools": []
+        },
+        {
+          "id": "WCN-03",
+          "title": "Total operating hours, spindle hours & alarm history",
+          "severity": "major",
+          "power_state": "power-on",
+          "how_to_check": "Inspect controller diagnostics for machine power-on hours, electrospindle running hours, drilling head hours, and recent inverter/servo fault logs.",
+          "acceptance_criteria": "Consistent hour counters matching physical wear on table and covers; no recurring inverter overcurrent or safety-bus faults.",
+          "red_flags": "Spindle hours > 8,000–12,000 h without documented bearing rebuild (high-RPM 24,000 RPM ceramic bearings wear faster than metalworking spindles).",
+          "measurement_unit": "hrs"
+        }
+      ]
+    },
+    {
+      "id": "electrospindle-boring-head",
+      "title": "2. Main Electrospindle, C/5-Axis Head & Multi-Spindle Boring Block",
+      "description": "High-frequency wood electrospindles (18,000–24,000 RPM) and multi-spindle drilling blocks are the primary mechanical cost centers.",
+      "items": [
+        {
+          "id": "WCN-04",
+          "title": "HSK-F63 / ISO30 electrospindle bearings, acoustics & taper wear",
+          "severity": "deal-breaker",
+          "power_state": "power-on",
+          "how_to_check": "Inspect HSK-F63/ISO30 taper for resin buildup, fretting, or burn marks; verify drawbar clamping sensor and air purge. Ramp spindle from 6,000 to 18,000–24,000 RPM and monitor acoustics and nose temperature.",
+          "acceptance_criteria": "Clean unscored taper; smooth, whistle-free acoustic ramp to max RPM; spindle body stabilizes < 45–50 °C (check liquid chiller if water-cooled).",
+          "red_flags": "High-pitched bearing whine or rough coast-down vibration, failed HSK clamping-sensor interlock, or coolant leak in water-cooled spindle jacket.",
+          "tools": ["Machinist stethoscope or vibration pen", "IR thermometer / thermal camera"],
+          "measurement_unit": "°C"
+        },
+        {
+          "id": "WCN-05",
+          "title": "C-axis / 5-axis cardanic head play & aggregate drive",
+          "severity": "critical",
+          "power_state": "power-on",
+          "how_to_check": "If equipped with a 4th (C) or 5th (A/B) axis head, check angular backlash by hand/DTI when servo-locked, run full rotational range, and verify torque-support ring for angle aggregates.",
+          "acceptance_criteria": "Smooth silent interpolation across full A/C range; zero noticeable gear play; clean aggregate torque-pin bore.",
+          "red_flags": "Backlash clunk in 5-axis harmonic/cyclo gearbox (EUR 8,000–20,000 repair), leaking gearbox oil seals, or damaged C-axis encoder cable.",
+          "tools": ["0.01 mm dial indicator with magnetic base"]
+        },
+        {
+          "id": "WCN-06",
+          "title": "Multi-spindle drilling block & grooving saw unit",
+          "severity": "critical",
+          "power_state": "power-on",
+          "how_to_check": "Actuate every vertical and horizontal drilling spindle pneumatically and run the boring block motor at rated RPM. Check chuck radial play on each drill spindle and test integrated grooving saw (X/Y).",
+          "acceptance_criteria": "Every pneumatic drop-cylinder extends/retracts crisply; low even gear noise with no rattling; minimal radial play on drill spindles.",
+          "red_flags": "Loud gear-train knocking inside boring gearbox, stuck/leaking pneumatic spindle cylinders, or missing/seized horizontal drill spindles.",
+          "tools": ["Machinist stethoscope or vibration pen", "Inspection flashlight"]
+        }
+      ]
+    },
+    {
+      "id": "axes-racks-atc",
+      "title": "3. Linear Guideways, Rack & Pinion Drives & Tool Changers",
+      "description": "MDF dust is highly abrasive. Combined with missed greasing intervals, it rapidly destroys linear carriages and helical racks.",
+      "items": [
+        {
+          "id": "WCN-07",
+          "title": "X/Y/Z linear rails, helical racks, pinions & ballscrews",
+          "severity": "critical",
+          "power_state": "power-off",
+          "how_to_check": "Inspect X/Y/Z linear guideways, carriage wipers, X-axis helical rack teeth, and Z-axis ballscrew under dust covers. Jog full travel at slow and rapid feed listening for dry grinding or clicking.",
+          "acceptance_criteria": "Clean grease film on rails and racks; intact carriage wipers; smooth rapid motion without surging or rack-mesh clatter.",
+          "red_flags": "Packed hardened MDF dust mixed with dry grease inside linear blocks, rusted/pitted rails, or excessive X-axis rack backlash.",
+          "tools": ["Inspection flashlight & telescoping mirror"]
+        },
+        {
+          "id": "WCN-08",
+          "title": "Tool magazines (ride-along & stationary) & tool-change cycle",
+          "severity": "major",
+          "power_state": "power-on",
+          "how_to_check": "Cycle tool changes from both ride-along disk changer and stationary side/pickup racks using real HSK-F63 holders. Inspect plastic/metal fork grippers and pickup cover cylinders.",
+          "acceptance_criteria": "Smooth, aligned tool pickup/drop without snapping fork clips; dust hood opens/closes cleanly.",
+          "red_flags": "Broken/cracked tool forks, misaligned pickup coordinates hitting holder flanges, or sluggish magazine indexing.",
+          "tools": ["Inspection flashlight"]
+        }
+      ]
+    },
+    {
+      "id": "worktable-vacuum",
+      "title": "4. Worktable (Pod & Rail / Nesting Matrix) & Vacuum System",
+      "description": "Vacuum loss causes parts to shift mid-cut, ruining panels and breaking cutters. Vacuum pumps (Becker/Busch) are expensive to rebuild.",
+      "items": [
+        {
+          "id": "WCN-09",
+          "title": "Vacuum pump(s) performance, vane wear & manifold pressure",
+          "severity": "critical",
+          "power_state": "power-on",
+          "how_to_check": "Start all vacuum pumps (Becker dry-vane / Busch oil-lubricated), inspect intake filters, listen for rotor knocking, and measure dead-head vacuum on the table gauge with zones closed.",
+          "acceptance_criteria": "Achieves <= -0.80 to -0.90 bar (-80 to -90 kPa) rapidly; clean air filters; steady exhaust temperature without smoking or harsh knocking.",
+          "red_flags": "Weak vacuum (< -0.65 bar), heavy carbon-vane dust/knocking in dry pumps, oil mist blow-by in wet pumps, or leaking vacuum zone solenoid valves.",
+          "tools": ["Vacuum gauge (if not fitted on manifold)", "IR thermometer / thermal camera"],
+          "measurement_unit": "bar"
+        },
+        {
+          "id": "WCN-10",
+          "title": "Consoles, vacuum pods / nesting phenolic grid & reference stops",
+          "severity": "major",
+          "power_state": "power-on",
+          "how_to_check": "Test pneumatic rail clamping, LED/laser pod-positioning assists (if equipped), pop-up reference pin repeatability, and inspect phenolic nesting table or vacuum pod rubber seals for deep cutter gouges.",
+          "acceptance_criteria": "Consoles lock rigidly under air pressure; pop-up reference pins rise straight without play; intact vacuum hoses and non-cut phenolic matrix/pods.",
+          "red_flags": "Severely routed-into aluminum consoles or phenolic bed, missing vacuum pods (EUR 150–400 each), or bent pneumatic reference stops.",
+          "tools": ["Inspection flashlight"]
+        }
+      ]
+    },
+    {
+      "id": "safety-electrical-dust",
+      "title": "5. Safety Mats/Bumpers, Electrical Cabinet & Dust Extraction",
+      "description": "Woodworking CNC safety zones and clean electrical cooling are mandatory for EU workplace approval and fire prevention.",
+      "items": [
+        {
+          "id": "WCN-11",
+          "title": "Safety mats / light barriers, gantry bumper & fencing",
+          "severity": "deal-breaker",
+          "power_state": "power-on",
+          "how_to_check": "Step on each pressure-sensitive safety mat zone (or break light curtain) and press the gantry soft-bumper strip during dry-run cycle. Verify pendulum-mode zone switching.",
+          "acceptance_criteria": "Immediate controlled stop on every mat zone and bumper strip; pendulum loading alternates cleanly; perimeter fence interlocks active.",
+          "red_flags": "Dead/delaminated safety mat zones (EUR 1,500–4,000 per mat), bypassed light curtains, or torn gantry bumper sensors.",
+          "tools": []
+        },
+        {
+          "id": "WCN-12",
+          "title": "Electrical cabinet, inverters, drag chains & dust extraction hood",
+          "severity": "critical",
+          "power_state": "power-off",
+          "how_to_check": "Inspect electrical cabinet for fine wood dust accumulation (fire hazard!), check cabinet cooling filters/A/C, inspect flexible energy drag chains for cracked/stiff cables, and verify dust hood brush & extraction gate valve.",
+          "acceptance_criteria": "Clean dust-free cabinet interior; intact drag-chain cables with no exposed copper/cracked sheaths; functional automatic dust-hood positioning.",
+          "red_flags": "Heavy MDF dust coating frequency inverters, brittle/spliced servo cables in X-axis drag chain (frequent intermittent encoder faults), or shattered extraction manifold.",
+          "tools": ["Inspection flashlight"]
+        }
+      ]
+    },
+    {
+      "id": "test-cut-inventory",
+      "title": "6. Live Test Routing/Boring & Accessories Inventory",
+      "description": "Validate squareness, bore-to-edge alignment, and exact scope of tooling and aggregates included.",
+      "items": [
+        {
+          "id": "WCN-13",
+          "title": "Test panel cut: diagonal squareness, pocket depth & boring alignment",
+          "severity": "critical",
+          "power_state": "under-load",
+          "how_to_check": "Clamp a test MDF/melamine panel, route a 500 × 500 mm square perimeter, drill vertical + horizontal dowel holes, and measure diagonals, dimensions, and Z-depth consistency.",
+          "acceptance_criteria": "Diagonal difference <= 0.3 mm over 700 mm; Z-depth uniform within <= 0.15 mm; horizontal/vertical dowel bores align cleanly with routed edges.",
+          "red_flags": "Out-of-square gantry (dual-drive Y synchronization drift), tear-out/chatter marks (spindle runout), or offset boring head calibration.",
+          "tools": ["Digital caliper & 1000 mm straightedge / framing square", "Test MDF/melamine panel (min. 600 × 600 × 18 mm)"],
+          "measurement_unit": "mm"
+        },
+        {
+          "id": "WCN-14",
+          "title": "Inventory of aggregates, HSK holders, vacuum pods & extraction ducts",
+          "severity": "major",
+          "power_state": "power-off",
+          "how_to_check": "Document exact count and condition of HSK-F63 toolholders, angle/lock-case aggregates (EUR 2,500–6,000 each!), vacuum pods/clamps, vacuum pumps, and transport brackets.",
+          "acceptance_criteria": "Signed itemized list with photos of every aggregate, pod type, and software dongle included in sale.",
+          "red_flags": "Aggregates or pneumatic frame clamps shown in listing excluded from final contract.",
+          "tools": []
+        }
+      ]
+    }
+  ]
+}

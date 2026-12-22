@@ -1,0 +1,382 @@
+{
+  "schema_version": "1.0.0",
+  "id": "cnc-vertical-machining-center",
+  "title": "Used CNC Vertical Machining Center (VMC) Pre-Purchase Inspection Checklist",
+  "short_title": "CNC Vertical Machining Center",
+  "machine_category": "Metalworking",
+  "summary": "Field engineering audit protocol for used 3-axis, 4-axis, and 5-axis vertical machining centers (BT40/SK40/HSK-A63). Covers spindle runout & drawbar force, linear guideways & ballscrew backlash, ATC reliability, CNC parameter backups, and live cutting verification.",
+  "estimated_duration_minutes": 120,
+  "power_required_for_full_test": true,
+  "version": "1.0.0",
+  "last_updated": "2026-12-23",
+  "license": "CC-BY-4.0",
+  "author": {
+    "name": "inż. Marcin Białczyk",
+    "role": "Lead Industrial Machinery Engineer & Founder",
+    "organization": "WeSellMachines.com (Spartacus Machinery Sp. z o.o.)",
+    "profile_url": "https://www.wesellmachines.com/marcin-bialczyk/",
+    "linkedin_url": "https://www.linkedin.com/in/marcinbialczyk"
+  },
+  "standards_referenced": [
+    "ISO 10791-1 / ISO 10791-2 (Test conditions for machining centres — geometric tests)",
+    "ISO 10791-7 (Accuracy of finished test pieces)",
+    "ISO 230-2 (Positioning accuracy and repeatability of numerically controlled axes)",
+    "EN 60204-1 (Electrical equipment of industrial machines)",
+    "EU Machinery Directive 2006/42/EC (CE compliance)"
+  ],
+  "typical_brands": [
+    "DMG MORI",
+    "Mazak",
+    "Haas",
+    "Hermle",
+    "Makino",
+    "DN Solutions (Doosan)",
+    "Okuma",
+    "Brother",
+    "Fanuc Robodrill",
+    "Hurco"
+  ],
+  "required_tools": [
+    "0.001 mm dial test indicator (DTI) with rigid magnetic base",
+    "Certified spindle test arbor (BT40 / SK40 / HSK-A63)",
+    "Spindle drawbar pull-force gauge (if available)",
+    "Granite or precision master square (300 mm)",
+    "Digital multimeter & IR thermometer / thermal camera",
+    "Machinist stethoscope or vibration analyzer pen",
+    "Inspection flashlight & telescoping mirror",
+    "Feeler gauge set (0.02–1.00 mm)"
+  ],
+  "wsm_links": {
+    "primary_category_name": "Used Vertical Machining Centers on WeSellMachines.com",
+    "primary_category_url": "https://www.wesellmachines.com/metal-processing-machinery/vertical-machining-centers/",
+    "parent_category_name": "All Metal Processing Machinery",
+    "parent_category_url": "https://www.wesellmachines.com/metal-processing-machinery/",
+    "appraisal_url": "https://www.wesellmachines.com/machine-appraisal/"
+  },
+  "sections": [
+    {
+      "id": "documentation-identity",
+      "title": "1. Documentation, Identity & Hour Counters",
+      "description": "Verify machine provenance, true operating history, legal CE compliance, and availability of electrical schematics and CNC parameter backups before touching the controls.",
+      "items": [
+        {
+          "id": "VMC-01",
+          "title": "Nameplate, serial number & CE Declaration of Conformity",
+          "severity": "deal-breaker",
+          "power_state": "documentation",
+          "how_to_check": "Cross-check the riveted OEM nameplate (model, serial number, manufacture year, mass, kVA, voltage/frequency) against the invoice, CE Declaration of Conformity, and CNC system info screen.",
+          "acceptance_criteria": "Serial number and year match across frame plate, electrical cabinet, documentation, and CNC controller; valid EU CE documentation for post-1995 EU operation.",
+          "red_flags": "Missing or freshly riveted nameplate, mismatched manufacturing year vs. controller build date, non-CE gray-market import lacking safety interlocks.",
+          "tools": [
+            "Inspection flashlight"
+          ]
+        },
+        {
+          "id": "VMC-02",
+          "title": "Power-on hours vs. spindle cutting hours ratio",
+          "severity": "major",
+          "power_state": "power-on",
+          "how_to_check": "Read internal CNC timers (Power-On, Cycle/Run Time, Spindle On Time) in Heidenhain, Fanuc, Siemens, or Mazatrol diagnostics. Compare with stated shift history.",
+          "acceptance_criteria": "Consistent ratio (typically spindle hours are 25–55% of power-on hours in job shops); counters match visible physical wear on table, door seals, and pendant keys.",
+          "red_flags": "Counters reset to zero after board replacement without service logs, or >25,000 spindle hours on an original high-speed spindle with no rebuild invoice.",
+          "measurement_unit": "hrs"
+        },
+        {
+          "id": "VMC-03",
+          "title": "CNC parameters, PLC ladder & OEM electrical schematics",
+          "severity": "critical",
+          "power_state": "documentation",
+          "how_to_check": "Verify presence of machine-specific paper/PDF wiring diagrams, hydraulic/pneumatic schematics, and a verified backup of SRAM/NC parameters, pitch error compensation tables, and PLC program.",
+          "acceptance_criteria": "Complete electrical schematics matching cabinet terminal tags plus a recent readable parameter backup (USB/CF/hardcopy).",
+          "red_flags": "Missing electrical diagrams on older Fanuc/Siemens/Heidenhain controls or dead backup batteries with no saved SRAM/pitch-error tables.",
+          "tools": []
+        },
+        {
+          "id": "VMC-04",
+          "title": "Maintenance records, crash history & ballbar reports",
+          "severity": "major",
+          "power_state": "documentation",
+          "how_to_check": "Inspect OEM service reports, spindle replacement invoices, alarm history log in the CNC control, and any Renishaw QC20 ballbar or laser interferometry certificates.",
+          "acceptance_criteria": "Documented preventive maintenance; alarm log shows no recurring servo overload, encoder fault, or spindle drive overcurrent errors.",
+          "red_flags": "Repeated Z-axis collision alarms, frequent servo amp swaps, or freshly cleared alarm history right before inspection.",
+          "tools": []
+        }
+      ]
+    },
+    {
+      "id": "spindle-headstock",
+      "title": "2. Spindle, Taper, Bearings & Drawbar",
+      "description": "The spindle is the highest single-item repair risk on a VMC (EUR 6,000–25,000+ for high-speed or HSK cartridges). Inspect taper geometry, thermal behavior, acoustics, and clamping force thoroughly.",
+      "items": [
+        {
+          "id": "VMC-05",
+          "title": "Spindle taper condition & radial runout (test arbor)",
+          "severity": "deal-breaker",
+          "power_state": "power-off",
+          "how_to_check": "Clean spindle taper and certified 300 mm test arbor thoroughly. Measure radial runout with a 0.001 mm DTI at the spindle nose and at 300 mm projection while rotating spindle slowly by hand.",
+          "acceptance_criteria": "Runout <= 0.003–0.005 mm at nose and <= 0.010–0.015 mm at 300 mm (per ISO 10791-1). Taper free of fretting corrosion, galling, or drive-key impact marks.",
+          "red_flags": "Blue heat discoloration, heavy fretting rings, damaged drive dogs (evidence of major crash), or nose runout > 0.010 mm.",
+          "tools": [
+            "0.001 mm dial test indicator (DTI) with rigid magnetic base",
+            "Certified spindle test arbor (BT40 / SK40 / HSK-A63)"
+          ],
+          "measurement_unit": "µm"
+        },
+        {
+          "id": "VMC-06",
+          "title": "Spindle bearing acoustics & vibration across RPM ramp",
+          "severity": "deal-breaker",
+          "power_state": "power-on",
+          "how_to_check": "Run spindle warm-up in 20% steps from 500 RPM up to 100% rated RPM (holding 3–5 min at each step). Listen with a machinist stethoscope on the lower and upper bearing housings.",
+          "acceptance_criteria": "Smooth, uniform hum across full speed range; no rhythmic knocking, metallic whining, grinding, or harmonic rumble at max RPM.",
+          "red_flags": "High-pitched shriek above 60% RPM, rumbling on coast-down, or rapid vibration increase indicating brinelled/spalled angular-contact bearings.",
+          "tools": [
+            "Machinist stethoscope or vibration analyzer pen"
+          ],
+          "measurement_unit": "RPM"
+        },
+        {
+          "id": "VMC-07",
+          "title": "Spindle thermal stabilization & chiller operation",
+          "severity": "critical",
+          "power_state": "power-on",
+          "how_to_check": "After 15–20 minutes at 70–80% rated RPM, measure spindle nose housing temperature with an IR thermometer/thermal camera and verify oil-chiller setpoint tracking.",
+          "acceptance_criteria": "Housing temperature stabilizes <= 10–15 °C above ambient (typically < 42 °C); spindle chiller holds oil within +/- 1 °C of ambient/setpoint.",
+          "red_flags": "Rapid temperature climb > 50 °C within minutes (bearing preload failure or blocked oil-air lubrication), or non-functioning spindle chiller.",
+          "tools": [
+            "Digital multimeter & IR thermometer / thermal camera"
+          ],
+          "measurement_unit": "°C"
+        },
+        {
+          "id": "VMC-08",
+          "title": "Drawbar retention force & air-blast taper cleaning",
+          "severity": "critical",
+          "power_state": "power-on",
+          "how_to_check": "Measure clamping force with a pull-force gauge (if available) or observe tool clamp/unclamp crispness and confirm high-pressure air blast activates during unclamping.",
+          "acceptance_criteria": "Pull force within OEM spec (typically 8–12 kN for BT40/SK40, 14–18 kN for HSK-A63); crisp dry air blast with zero water/oil mist.",
+          "red_flags": "Clamping force < 70% of OEM spec (fatigued Belleville washers), sluggish unclamp cylinder, or wet/rusty air blowing through the taper.",
+          "tools": [
+            "Spindle drawbar pull-force gauge (if available)"
+          ],
+          "measurement_unit": "kN"
+        },
+        {
+          "id": "VMC-09",
+          "title": "Through-spindle coolant (TSC) rotary union check",
+          "severity": "major",
+          "power_state": "power-on",
+          "how_to_check": "If equipped with TSC (20–70 bar), run a coolant-through toolholder at full pressure and inspect the rotary union drain tube at the top of the spindle head.",
+          "acceptance_criteria": "Stable pressure reading at gauge; rotary union drain tube emits at most occasional drops during pressure transitions, never a continuous stream.",
+          "red_flags": "Steady coolant stream from rotary union leak line (risk of coolant ingress into spindle bearings!), or high-pressure pump failing to hold rated bar.",
+          "tools": [
+            "Inspection flashlight & telescoping mirror"
+          ],
+          "measurement_unit": "bar"
+        }
+      ]
+    },
+    {
+      "id": "geometry-axes",
+      "title": "3. Axes, Guideways, Ballscrews & Table Geometry",
+      "description": "Assess mechanical wear, backlash, positioning repeatability, and structural crashes across X, Y, Z (and rotary A/B/C axes if present).",
+      "items": [
+        {
+          "id": "VMC-10",
+          "title": "Telescopic way covers, wipers & linear guideway / box-way surface",
+          "severity": "critical",
+          "power_state": "power-off",
+          "how_to_check": "Jog axes to full travel limits and inspect way cover alignment, wiper seals, and exposed linear rails/ballscrews (open inspection plates where possible).",
+          "acceptance_criteria": "Way covers glide quietly without binding; wipers intact; rails/box-ways carry clean oil film with no scoring, rust pitting, or flaking chrome.",
+          "red_flags": "Bent/scraping way covers, missing wipers allowing chips onto ballscrews, dry/rusty linear rails, or heavy scoring on box-way Turcite/ground surfaces.",
+          "tools": [
+            "Inspection flashlight & telescoping mirror"
+          ]
+        },
+        {
+          "id": "VMC-11",
+          "title": "X, Y, Z axis reversal backlash & lost motion",
+          "severity": "deal-breaker",
+          "power_state": "power-on",
+          "how_to_check": "Mount 0.001 mm DTI on spindle head touching table/block. Jog in 0.001–0.010 mm increments in one direction, zero DTI, then reverse direction by 0.010 mm and read actual movement. Repeat at center and ends of travel.",
+          "acceptance_criteria": "Measured reversal error <= 0.005–0.010 mm (<= 0.003 mm on linear-scale machines) and consistent across center vs. end of travel.",
+          "red_flags": "Backlash > 0.020 mm, stick-slip jumping during 0.001 mm jogs, or artificially high backlash compensation values (> 0.030 mm) hidden in CNC parameters.",
+          "tools": [
+            "0.001 mm dial test indicator (DTI) with rigid magnetic base"
+          ],
+          "measurement_unit": "µm"
+        },
+        {
+          "id": "VMC-12",
+          "title": "Axis servo load & drive smoothness over full stroke",
+          "severity": "critical",
+          "power_state": "power-on",
+          "how_to_check": "Open CNC servo monitor screen and run each axis end-to-end at 10%, 50%, and 100% rapid feed while watching torque/load % and listening to ballscrew nuts and support bearings.",
+          "acceptance_criteria": "Smooth, low, consistent servo load (typically < 20–30% on X/Y at steady feed); no localized torque spikes or squealing/growling from ballscrew end bearings.",
+          "red_flags": "Load spikes > 50–60% at specific travel zones (bent ballscrew, misaligned gib, seized linear block) or Z-axis brake drop when servo disables.",
+          "measurement_unit": "%"
+        },
+        {
+          "id": "VMC-13",
+          "title": "Worktable surface flatness, T-slots & spindle tram",
+          "severity": "major",
+          "power_state": "power-off",
+          "how_to_check": "Inspect table for deep drill/mill gouges and cracked T-slot edges. Sweep DTI across table in X and Y, and sweep spindle tram on a 200 mm radius circle.",
+          "acceptance_criteria": "Table free of structural T-slot cracks; table flatness & tram within <= 0.015 mm over 300 mm (verify leveling before condemning minor twist).",
+          "red_flags": "Severe crash divots across clamping area, cracked T-slots, or out-of-tram headstock > 0.04 mm/300 mm indicating unaligned crash repair.",
+          "tools": [
+            "0.001 mm dial test indicator (DTI) with rigid magnetic base",
+            "Granite or precision master square (300 mm)"
+          ],
+          "measurement_unit": "µm"
+        },
+        {
+          "id": "VMC-14",
+          "title": "4th / 5th rotary axis backlash & hydraulic/pneumatic brake (if equipped)",
+          "severity": "critical",
+          "power_state": "power-on",
+          "how_to_check": "If equipped with rotary table or trunnion, test indexing accuracy, clamp/unclamp brake engagement, and measure angular play with a DTI at 150 mm radius under gentle manual torque.",
+          "acceptance_criteria": "Zero perceptible play when clamped; smooth indexing with no gear chatter; clean oil level in rotary gearbox.",
+          "red_flags": "Audible worm-gear clunk on reversal, weeping rotary seals, or brake failure alarm under cut.",
+          "tools": [
+            "0.001 mm dial test indicator (DTI) with rigid magnetic base"
+          ],
+          "measurement_unit": "µm"
+        }
+      ]
+    },
+    {
+      "id": "atc-chip-management",
+      "title": "4. Automatic Tool Changer (ATC) & Chip Management",
+      "description": "ATC downtime is one of the most frequent shop-floor issues on used machining centers. Cycle multiple pockets with real tooling.",
+      "items": [
+        {
+          "id": "VMC-15",
+          "title": "ATC arm / carousel cycle test across multiple pockets",
+          "severity": "critical",
+          "power_state": "power-on",
+          "how_to_check": "Execute at least 15–20 consecutive tool changes across opposite magazine pockets using heavy and light toolholders. Inspect arm grippers, detent springs, and magazine pocket clips.",
+          "acceptance_criteria": "Crisp, quiet orientation and arm swing with zero hesitation, double-clunk, or tool-drop wobble; all pocket fingers and springs intact.",
+          "red_flags": "Violent slamming of tool arm into spindle taper (cam wear or orientation misalignment), broken plastic/metal magazine pockets, or erratic proximity switch faults.",
+          "tools": [
+            "Inspection flashlight"
+          ]
+        },
+        {
+          "id": "VMC-16",
+          "title": "Chip conveyor, coolant tank & filtration system",
+          "severity": "standard",
+          "power_state": "power-on",
+          "how_to_check": "Run chip conveyor forward and reverse; check hinge-belt/scraper tension, coolant pump pressure, skimmer/filtration, and inspect tank interior for tramp oil/sludge.",
+          "acceptance_criteria": "Conveyor runs smoothly without chain skipping or torque-limiter tripping; flood coolant and washdown pumps deliver full flow without shaft-seal leaks.",
+          "red_flags": "Jammed or torn conveyor belt, rusted-through coolant tank, or seized coolant pumps.",
+          "tools": [
+            "Inspection flashlight"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cnc-electrical",
+      "title": "5. CNC Control, Electrical Cabinet & Safety Interlocks",
+      "description": "Evaluate obsolescence risk of drives/boards, thermal stress inside the cabinet, and full compliance of safety circuits.",
+      "items": [
+        {
+          "id": "VMC-17",
+          "title": "Electrical cabinet cleanliness, heat-exchanger & component health",
+          "severity": "critical",
+          "power_state": "power-off",
+          "how_to_check": "Open main electrical cabinet (lockout/careful with live bus) and inspect drives, relays, wiring ducts, cooling fans, cabinet A/C filters, and DC bus capacitors.",
+          "acceptance_criteria": "Dry, oil-free interior; clean cooling filters; working cabinet A/C/heat exchanger; intact wire numbering with no scorched contactors or bypass jumpers.",
+          "red_flags": "Oil mist/coolant residue coating PCBs, bypassed safety relays/jumpered door interlocks, burnt smells, bulging capacitors, or obsolete unrepairable proprietary drives.",
+          "tools": [
+            "Inspection flashlight",
+            "Digital multimeter & IR thermometer / thermal camera"
+          ]
+        },
+        {
+          "id": "VMC-18",
+          "title": "HMI screen, handwheel (MPG), keyboard & data interfaces",
+          "severity": "standard",
+          "power_state": "power-on",
+          "how_to_check": "Test LCD brightness/touch response, every softkey, remote MPG handwheel (X1/X10/X100 pulses), Ethernet/USB/CF program transfer, and probing cycles (Renishaw/Blum if equipped).",
+          "acceptance_criteria": "Clear screen with no dead zones, clean pulse response on MPG without skipped steps, working program I/O port.",
+          "red_flags": "Dim/failing CRT or cracked touchscreen membrane, erratic MPG pulses (collision risk!), or broken spindle/tool setter probes.",
+          "tools": []
+        },
+        {
+          "id": "VMC-19",
+          "title": "E-stop circuit, door interlocks & safety glass integrity",
+          "severity": "critical",
+          "power_state": "power-on",
+          "how_to_check": "Verify operator door interlock prevents spindle start with door open (unless in valid setup mode), test E-stop buttons, and inspect polycarbonate viewing window age/clarity.",
+          "acceptance_criteria": "All E-stops drop servo enable immediately; safety door switches function per CE/ISO 16090; viewing glass intact and uncracked.",
+          "red_flags": "Defeated/taped-over door switches, cracked/delaminated safety glazing (replacement cost EUR 800–2,500), or faulty safety relay module.",
+          "tools": []
+        }
+      ]
+    },
+    {
+      "id": "lubrication-pneumatics",
+      "title": "6. Lubrication, Hydraulics & Pneumatics",
+      "description": "Dry guideways or water-contaminated air kill precision machines quickly. Inspect all auxiliary fluid circuits.",
+      "items": [
+        {
+          "id": "VMC-20",
+          "title": "Centralized way/ballscrew lubrication & oil-air spindle lube",
+          "severity": "critical",
+          "power_state": "power-on",
+          "how_to_check": "Trigger manual lube cycle and inspect pump pressure, metering manifold lines, oil cleanliness (correct ISO VG 68 way oil / grease cartridges), and verify oil reaches rails/nuts.",
+          "acceptance_criteria": "Lube pump builds rated pressure and decays normally; clear lines free of gelled/wrong oil; fresh lube film visible on guideways.",
+          "red_flags": "Empty reservoir, severed plastic lube tubes behind way covers, hydraulic oil substituted for way oil, or no flow to Z-axis ballscrew.",
+          "tools": [
+            "Inspection flashlight & telescoping mirror"
+          ]
+        },
+        {
+          "id": "VMC-21",
+          "title": "Pneumatic FRL unit, pressure switches & hydraulic counterbalance",
+          "severity": "major",
+          "power_state": "power-on",
+          "how_to_check": "Check compressed air regulator/filter bowl for water/emulsion, listen for air leaks at 6 bar, and inspect hydraulic counterbalance/clamping pack pressure and hose age.",
+          "acceptance_criteria": "Dry air filter bowl, steady 6 bar supply with minimal leakage, hydraulic hoses free of cracking/weeping, nitrogen accumulator charged (if used).",
+          "red_flags": "Water in air lines (causes spindle bearing corrosion), loud continuous air leaks, or weeping hydraulic cylinders/manifolds.",
+          "tools": [
+            "Inspection flashlight"
+          ],
+          "measurement_unit": "bar"
+        }
+      ]
+    },
+    {
+      "id": "live-cut-rigging",
+      "title": "7. Live Test Cut, Accessories & Rigging Readiness",
+      "description": "Nothing validates a machining center like cutting metal and verifying everything included in the commercial scope before deposit.",
+      "items": [
+        {
+          "id": "VMC-22",
+          "title": "Circular interpolation & square-boss test cut (NAS 979 / ISO 10791-7)",
+          "severity": "critical",
+          "power_state": "under-load",
+          "how_to_check": "If permitted under power, machine a simple aluminum or mild steel test piece (circular bore + outer square + face pass). Inspect surface finish at quadrant transitions (0°/90°/180°/270°) and measure circularity/squareness.",
+          "acceptance_criteria": "No visible quadrant reversal marks/steps, uniform chatter-free surface finish, circularity <= 0.015 mm (<= 0.008 mm for precision mold centers).",
+          "red_flags": "Pronounced quadrant glitches (servo tuning or mechanical backlash), diagonal chatter waves (spindle bearings), or step lines across face passes (head out of tram).",
+          "tools": [
+            "0.001 mm dial test indicator (DTI) with rigid magnetic base"
+          ],
+          "measurement_unit": "µm"
+        },
+        {
+          "id": "VMC-23",
+          "title": "Inventory of included accessories & transport/rigging audit",
+          "severity": "major",
+          "power_state": "power-off",
+          "how_to_check": "Itemize included toolholders, vises, probes, oil-mist collector, transformer, leveling pads, and shipping brackets. Measure door/aisle clearances and floor capacity for rigging.",
+          "acceptance_criteria": "Written itemized accessory list signed/photographed; shipping brackets present (especially for linear-motor or heavy Z-head machines); clear forklift/crane access.",
+          "red_flags": "Probes/rotary tables shown in photos removed prior to loading, missing step-down transformer for export voltage, or crane removal required through roof.",
+          "tools": []
+        }
+      ]
+    }
+  ]
+}
