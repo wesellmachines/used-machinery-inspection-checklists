@@ -71,10 +71,16 @@ python3 -m http.server --directory site 8080
 - **Need an Independent On-Site Inspection or Valuation?** [WeSellMachines.com Machine Appraisal](https://www.wesellmachines.com/machine-appraisal/)
 - **Browse 1,150+ Live Verified Listings:** [WeSellMachines.com](https://www.wesellmachines.com/) · [Brands Directory](https://www.wesellmachines.com/brands/) · [Contact](https://www.wesellmachines.com/contact/)
 
-### Related Open-Source Repositories
+### WeSellMachines Open-Source Ecosystem
 
-- [`wesellmachines/wesellmachines-mcp`](https://github.com/wesellmachines/wesellmachines-mcp) — MCP Server & CLI for searching live European used industrial machinery inventory
-- [`Spartacus-Machinery/a2machine-agent`](https://github.com/Spartacus-Machinery/a2machine-agent) — Multi-protocol industrial machinery agent manifests (A2A v1.0, MCP, OpenAPI 3.1)
+| Repository | Purpose |
+|---|---|
+| [`wesellmachines/wesellmachines-mcp`](https://github.com/wesellmachines/wesellmachines-mcp) | Installable MCP server & CLI for querying live inventory & submitting RFQs |
+| [`wesellmachines/used-machinery-taxonomy`](https://github.com/wesellmachines/used-machinery-taxonomy) | 33-language taxonomy of 318 machinery categories mapped to HS 2022, EU CN 2026 & UNSPSC v26 |
+| [`wesellmachines/industrial-machinery-manufacturers`](https://github.com/wesellmachines/industrial-machinery-manufacturers) | Open directory of 362 global OEMs across 16 sectors with verified WSM links |
+| **`wesellmachines/used-machinery-inspection-checklists`** | **This repository** — engineering pre-purchase inspection checklists & interactive PDF web app |
+| [`wesellmachines/european-used-machinery-price-index`](https://github.com/wesellmachines/european-used-machinery-price-index) | Quarterly anonymized European pricing, depreciation & liquidity benchmarks (SVG charts, CSV, JSON) |
+| [`Spartacus-Machinery/a2machine-agent`](https://github.com/Spartacus-Machinery/a2machine-agent) | Multi-protocol agent manifests (**A2A v1.0**, **MCP Streamable HTTP**, **OpenAPI 3.1**, **Poppy 1.0**) |
 
 ---
 
